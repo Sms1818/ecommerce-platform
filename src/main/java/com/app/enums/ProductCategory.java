@@ -1,0 +1,13 @@
+package com.app.enums;
+
+public enum ProductCategory {
+    HANDICRAFTS,
+    ETHNIC_WEAR,
+    JEWELRY,
+    HOME_DECOR,
+    PAINTINGS_AND_ART,
+    ORGANIC_AND_REGIONAL_FOODS,
+    AYURVEDA_AND_WELLNESS,
+    HANDMADE_GIFTS,
+    FESTIVAL_COLLECTION
+}
