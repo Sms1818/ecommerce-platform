@@ -8,4 +8,6 @@ import lombok.Data;
 public class AuthResponse {
     private String message;
     private UserResponse response;
+    /** JWT; set on login, null on signup until user signs in. */
+    private String token;
 }

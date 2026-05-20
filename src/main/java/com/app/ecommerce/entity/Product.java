@@ -68,6 +68,7 @@ public class Product {
 
     private String festivalTag;
 
+    @Column(columnDefinition = "TEXT")
     private String imageUrl;
 
     private Boolean active = true;

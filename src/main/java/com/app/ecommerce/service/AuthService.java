@@ -11,6 +11,7 @@ import com.app.ecommerce.entity.User;
 import com.app.ecommerce.exception.DuplicateResourceException;
 import com.app.ecommerce.exception.ResourceNotFoundException;
 import com.app.ecommerce.repository.UserRepository;
+import com.app.ecommerce.security.JwtService;
 import com.app.enums.Role;
 
 import lombok.AllArgsConstructor;
@@ -20,6 +21,7 @@ import lombok.AllArgsConstructor;
 public class AuthService {
     private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public AuthResponse signUp(SignupRequest request) {
         if (repository.existsByEmail(request.getEmail())) {
@@ -48,7 +50,7 @@ public class AuthService {
 
         User savedUser = repository.save(user);
 
-        return new AuthResponse("User registered successfully", UserResponse.fromEntity(savedUser));
+        return new AuthResponse("User registered successfully", UserResponse.fromEntity(savedUser), null);
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -60,7 +62,8 @@ public class AuthService {
             throw new ResourceNotFoundException("Invalid email/username or password");
         }
 
-        return new AuthResponse("Login successful", UserResponse.fromEntity(user));
+        String token = jwtService.generateToken(user);
+        return new AuthResponse("Login successful", UserResponse.fromEntity(user), token);
     }
 
 }
